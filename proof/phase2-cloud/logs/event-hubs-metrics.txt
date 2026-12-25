@@ -1,0 +1,7 @@
+# Event Hubs per minute, from Azure Monitor
+2026-12-25T20:25:00Z  IncomingMessages=1724  OutgoingMessages=3448  ThrottledRequests=0
+2026-12-25T20:26:00Z  IncomingMessages=5835  OutgoingMessages=11670  ThrottledRequests=0
+2026-12-25T20:27:00Z  IncomingMessages=15825  OutgoingMessages=31650  ThrottledRequests=0
+2026-12-25T20:28:00Z  IncomingMessages=36481  OutgoingMessages=71501  ThrottledRequests=0
+2026-12-25T20:29:00Z  IncomingMessages=48043  OutgoingMessages=71844  ThrottledRequests=0
+2026-12-25T20:30:00Z  IncomingMessages=8284  OutgoingMessages=53087  ThrottledRequests=0

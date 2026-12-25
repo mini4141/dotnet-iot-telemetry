@@ -1,0 +1,25 @@
+NAME                                 READY   STATUS    RESTARTS        AGE     IP             NODE                             NOMINATED NODE   READINESS GATES
+pod/api-588889d964-ns2nl             1/1     Running   0               7m34s   10.244.1.188   aks-system-34534036-vmss000001   <none>           <none>
+pod/bridge-6988654b54-jgfmm          1/1     Running   0               7m34s   10.244.0.189   aks-system-34534036-vmss000000   <none>           <none>
+pod/grafana-64b8d76bc4-xk8wj         1/1     Running   0               7m35s   10.244.1.231   aks-system-34534036-vmss000001   <none>           <none>
+pod/jaeger-54689fdc6c-lvzbp          1/1     Running   0               7m35s   10.244.0.194   aks-system-34534036-vmss000000   <none>           <none>
+pod/keyvault-sync-5bd8fcf9d7-mxd5n   1/1     Running   0               7m35s   10.244.1.185   aks-system-34534036-vmss000001   <none>           <none>
+pod/mongo-0                          1/1     Running   0               7m35s   10.244.1.215   aks-system-34534036-vmss000001   <none>           <none>
+pod/mosquitto-6c899d78b5-z9dvh       1/1     Running   0               7m35s   10.244.1.200   aks-system-34534036-vmss000001   <none>           <none>
+pod/processor-6bcff877c9-95ljh       1/1     Running   2 (3m25s ago)   4m18s   10.244.0.143   aks-system-34534036-vmss000000   <none>           <none>
+pod/prometheus-8665797549-44nmx      1/1     Running   0               7m35s   10.244.1.144   aks-system-34534036-vmss000001   <none>           <none>
+pod/simulator-79bc4b6745-p9j7n       1/1     Running   0               7m35s   10.244.1.110   aks-system-34534036-vmss000001   <none>           <none>
+pod/web-6dc45d4c9c-zsrgh             1/1     Running   0               7m34s   10.244.0.224   aks-system-34534036-vmss000000   <none>           <none>
+
+NAME                 TYPE           CLUSTER-IP     EXTERNAL-IP      PORT(S)              AGE     SELECTOR
+service/api          ClusterIP      10.0.195.78    <none>           8080/TCP             7m35s   app=api
+service/grafana      ClusterIP      10.0.206.117   <none>           3000/TCP             7m35s   app=grafana
+service/jaeger       ClusterIP      10.0.195.251   <none>           16686/TCP,4318/TCP   7m35s   app=jaeger
+service/mongo        ClusterIP      10.0.129.229   <none>           27017/TCP            7m35s   app=mongo
+service/mosquitto    ClusterIP      10.0.98.46     <none>           1883/TCP             7m35s   app=mosquitto
+service/prometheus   ClusterIP      10.0.45.92     <none>           9090/TCP             7m35s   app=prometheus
+service/simulator    ClusterIP      10.0.164.75    <none>           8000/TCP             7m35s   app=simulator
+service/web          LoadBalancer   10.0.13.17     172.188.163.27   80:31057/TCP         7m35s   app=web
+
+NAME                     READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/mongo   1/1     7m35s   mongo        mongo:8.0

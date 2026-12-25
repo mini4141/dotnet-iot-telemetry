@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window: not started.
+Cloud window: 2026-12-25 20:13 to 20:40 UTC (27 minutes). Everything is destroyed and verified.
 
 ## Machine baseline (2026-12-25, before the build)
 
@@ -13,9 +13,9 @@ Cloud window: not started.
 
 - [x] Phase 0, scaffold
 - [x] Phase 1, local
-- [ ] Phase 2, cloud showcase
-- [ ] Phase 3, destroy
-- [ ] Phase 4, write-up
+- [x] Phase 2, cloud showcase
+- [x] Phase 3, destroy
+- [x] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
@@ -25,7 +25,7 @@ Cloud window: not started.
 - [x] Microservices and messaging integrations: `services/Bridge/`, `services/Processor/`
 - [x] Docker: `services/Dockerfile`, `web/Dockerfile`, `simulator/Dockerfile`
 - [x] Automated testing and good engineering practice: `tests/`, `.github/workflows/ci.yml`
-- [ ] Azure and Kubernetes: `infra/`, `charts/iot-telemetry/`
+- [x] Azure and Kubernetes: `infra/`, `charts/iot-telemetry/`
 - [x] Python: `simulator/`
 - [x] MQTT and IoT: `services/Api/BrokerAccounts.cs`, `simulator/`
 - [x] MongoDB: `services/Shared/Stores.cs`
@@ -43,11 +43,11 @@ Cloud window: not started.
 
 ## Phase 2 proof (SPECS.md section 10)
 
-- [ ] `screenshots/01-cloud-overview.png`
-- [ ] `screenshots/02-cloud-lag.png`
-- [ ] `logs/cloud-drill.txt`
-- [ ] `resources.txt`
+- [x] `screenshots/01-cloud-overview.png`
+- [x] `screenshots/02-cloud-lag.png`
+- [x] `logs/cloud-drill.txt`
+- [x] `resources.txt`
 
 ## Phase 3 proof (SPECS.md section 11)
 
-- [ ] `phase3-destroy/verify-destroyed.txt`: resource group gone, node resource group gone, no soft-deleted vault
+- [x] `phase3-destroy/verify-destroyed.txt`: resource group gone, node resource group gone, no soft-deleted vault

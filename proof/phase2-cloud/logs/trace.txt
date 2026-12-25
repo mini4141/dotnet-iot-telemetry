@@ -1,0 +1,3 @@
+# one reading from MQTT to the databases, as recorded by OpenTelemetry
+802fb470 bridge     bridge forward               10.5 ms  device.id=bilbao-furnace-005 device.seq=1798230252201
+802fb470 processor  processor store batch        34.0 ms  batch.size=275 device.id=bilbao-furnace-005

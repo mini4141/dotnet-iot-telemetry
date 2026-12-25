@@ -19,7 +19,7 @@ none "PostgreSQL servers" postgres flexible-server list --query "length([?starts
 none "container registries" acr list --query "length([?starts_with(name, 'acriot')])"
 none "Log Analytics workspaces" monitor log-analytics workspace list --query "length([?starts_with(name, 'log-iot-')])"
 none "public addresses of the cluster" network public-ip list --query "length([?contains(resourceGroup, 'aks-iot')])"
-none "disks of the cluster" disk list --query "length([?contains(resourceGroup, 'aks-iot')])"
+none "disks of the cluster" resource list --resource-type Microsoft.Compute/disks --query "length([?contains(resourceGroup, 'aks-iot')])"
 none "key vaults" keyvault list --query "length([?starts_with(name, 'kv-iot-')])"
 none "soft-deleted key vaults" keyvault list-deleted --query "length([?starts_with(name, 'kv-iot-')])"
 echo "resources with the tag Project=$SLUG: $(az resource list --subscription "$SUB" --tag "Project=$SLUG" --query 'length(@)' -o tsv)"

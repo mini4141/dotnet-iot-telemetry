@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 dashboard.spec.ts:6:1 › a live value changes without a reload (9.5s)
+alert visible 2564 ms after the spike was requested
+  ok 2 dashboard.spec.ts:14:1 › a spike raises an alert within five seconds and is acknowledged (9.0s)
+  ok 3 dashboard.spec.ts:35:1 › the broker rejects a disabled device until it is enabled again (11.8s)
+  ok 4 dashboard.spec.ts:46:1 › 500 devices fit a phone (5.9s)
+
+  4 passed (37.5s)

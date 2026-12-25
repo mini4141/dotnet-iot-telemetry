@@ -1,0 +1,14 @@
+verify-destroyed at 2026-12-25T20:41:22Z
+ok    resource group rg-dotnet-iot-telemetry
+ok    node resource group MC_rg-dotnet-iot-telemetry_*
+ok    AKS clusters
+ok    Event Hubs namespaces
+ok    PostgreSQL servers
+ok    container registries
+ok    Log Analytics workspaces
+ok    public addresses of the cluster
+ok    disks of the cluster
+ok    key vaults
+ok    soft-deleted key vaults
+resources with the tag Project=dotnet-iot-telemetry: 0
+RESULT nothing billable is left

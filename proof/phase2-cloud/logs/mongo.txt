@@ -1,0 +1,56 @@
+# readings collection in MongoDB
+documents: 146604
+devices: 500
+indexes:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      deviceId: 1,
+      seq: -1
+    },
+    name: 'device_seq',
+    unique: true
+  }
+]
+readings per site:
+[
+  {
+    _id: 'bilbao',
+    readings: 29314
+  },
+  {
+    _id: 'gdansk',
+    readings: 29318
+  },
+  {
+    _id: 'hamburg',
+    readings: 29339
+  },
+  {
+    _id: 'rotterdam',
+    readings: 29321
+  },
+  {
+    _id: 'trieste',
+    readings: 29312
+  }
+]
+latest reading:
+[
+  {
+    _id: ObjectId('6b2ed29aa94c539bd1d234a4'),
+    deviceId: 'rotterdam-pump-095',
+    site: 'rotterdam',
+    seq: Long('1798230252200'),
+    ts: ISODate('2026-12-25T20:31:21.650Z'),
+    value: 68.34
+  }
+]

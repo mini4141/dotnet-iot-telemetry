@@ -1,0 +1,40 @@
+{"time":"2026-12-25 20:26:31,514","level":"INFO","message":"control: /rate?value=1000"}
+{"time":"2026-12-25 20:26:31,907","level":"INFO","message":"published=19180 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:26:41,908","level":"INFO","message":"published=29540 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:26:51,908","level":"INFO","message":"published=39540 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:27:01,908","level":"INFO","message":"published=49541 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:27:05,645","level":"INFO","message":"control: /rate?value=100"}
+{"time":"2026-12-25 20:27:11,027","level":"INFO","message":"control: /rate?value=0"}
+{"time":"2026-12-25 20:27:11,909","level":"INFO","message":"published=53789 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:27:21,909","level":"INFO","message":"published=53789 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:27:31,181","level":"INFO","message":"control: /rate?value=1000"}
+{"time":"2026-12-25 20:27:31,910","level":"INFO","message":"published=54508 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:27:41,911","level":"INFO","message":"published=64512 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:27:51,911","level":"INFO","message":"published=74512 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:28:01,912","level":"INFO","message":"published=84512 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:28:11,912","level":"INFO","message":"published=94512 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:28:21,912","level":"INFO","message":"published=104512 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:28:31,913","level":"INFO","message":"published=114514 connected=500 rejected=0 rate=1000"}
+{"time":"2026-12-25 20:28:33,239","level":"INFO","message":"control: /rate?value=0"}
+{"time":"2026-12-25 20:28:41,914","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:28:51,914","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:29:01,915","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:29:11,916","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:29:21,917","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=0"}
+{"time":"2026-12-25 20:29:31,893","level":"INFO","message":"control: /rate?value=100"}
+{"time":"2026-12-25 20:29:31,917","level":"INFO","message":"published=115840 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:29:41,918","level":"INFO","message":"published=116840 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:29:48,414","level":"INFO","message":"control: /rate?value=500"}
+{"time":"2026-12-25 20:29:48,913","level":"INFO","message":"control: /spike?device=gdansk-pump-007&seconds=3"}
+{"time":"2026-12-25 20:29:51,919","level":"INFO","message":"published=119840 connected=500 rejected=0 rate=500"}
+{"time":"2026-12-25 20:30:01,919","level":"INFO","message":"published=124840 connected=500 rejected=0 rate=500"}
+{"time":"2026-12-25 20:30:11,920","level":"INFO","message":"published=129840 connected=500 rejected=0 rate=500"}
+{"time":"2026-12-25 20:30:14,574","level":"INFO","message":"control: /spike?device=hamburg-pump-003&seconds=15"}
+{"time":"2026-12-25 20:30:21,920","level":"INFO","message":"published=134840 connected=500 rejected=0 rate=500"}
+{"time":"2026-12-25 20:30:31,921","level":"INFO","message":"published=139840 connected=500 rejected=0 rate=500"}
+{"time":"2026-12-25 20:30:36,657","level":"INFO","message":"control: /rate?value=100"}
+{"time":"2026-12-25 20:30:41,922","level":"INFO","message":"published=142604 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:30:51,923","level":"INFO","message":"published=143604 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:31:01,923","level":"INFO","message":"published=144604 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:31:11,924","level":"INFO","message":"published=145604 connected=500 rejected=0 rate=100"}
+{"time":"2026-12-25 20:31:21,925","level":"INFO","message":"published=146604 connected=500 rejected=0 rate=100"}

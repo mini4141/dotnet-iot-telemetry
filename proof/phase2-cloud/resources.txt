@@ -1,0 +1,41 @@
+# resources in rg-dotnet-iot-telemetry and in the node resource group
+Resource                                               Named                                             Region
+-----------------------------------------------------  ------------------------------------------------  -------------
+Microsoft.EventHub/namespaces                          evhns-iot-p267v                                   southeastasia
+Microsoft.Network/privateDnsZones                      iot.private.postgres.database.azure.com           global
+Microsoft.ContainerRegistry/registries                 acriotp267v                                       southeastasia
+Microsoft.Network/virtualNetworks                      vnet-iot                                          southeastasia
+Microsoft.OperationalInsights/workspaces               log-iot-p267v                                     southeastasia
+Microsoft.Network/privateDnsZones/virtualNetworkLinks  iot.private.postgres.database.azure.com/postgres  global
+Microsoft.ContainerService/managedClusters             aks-iot                                           southeastasia
+Microsoft.Insights/dataCollectionRules                 dcr-iot-containers                                southeastasia
+Microsoft.Network/publicIPAddresses                    <id>              southeastasia
+Microsoft.Network/loadBalancers                        kubernetes                                        southeastasia
+Microsoft.ManagedIdentity/userAssignedIdentities       azurekeyvaultsecretsprovider-aks-iot              southeastasia
+Microsoft.ManagedIdentity/userAssignedIdentities       aks-iot-agentpool                                 southeastasia
+Microsoft.Network/networkSecurityGroups                aks-agentpool-18183930-nsg                        southeastasia
+Microsoft.DBforPostgreSQL/flexibleServers              psql-iot-p267v                                    southeastasia
+Microsoft.Compute/virtualMachineScaleSets              aks-system-34534036-vmss                          southeastasia
+Microsoft.KeyVault/vaults                              kv-iot-p267v                                      southeastasia
+Microsoft.Compute/disks                                pvc-<id>          southeastasia
+Microsoft.Network/publicIPAddresses                    kubernetes-a69f7ccd70cc4463eacff40625bf25e8       southeastasia
+
+# AKS nodes
+NAME                             STATUS   ROLES    AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+aks-system-34534036-vmss000000   Ready    <none>   12m   v1.36.6   10.10.0.5     <none>        Ubuntu 24.04.5 LTS   6.8.0-1077-azure (amd64)   containerd://2.3.7-6
+aks-system-34534036-vmss000001   Ready    <none>   12m   v1.36.6   10.10.0.4     <none>        Ubuntu 24.04.5 LTS   6.8.0-1077-azure (amd64)   containerd://2.3.7-6
+
+# Event Hubs
+Hub        Partitions    Status
+---------  ------------  --------
+telemetry  3             Active
+
+# secrets in Key Vault, names only
+device-key
+eventhubs-connection
+grafana-password
+mongo-password
+mqtt-admin-password
+mqtt-bridge-password
+operator-password
+postgres-password

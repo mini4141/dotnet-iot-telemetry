@@ -1,0 +1,32 @@
+[20:32:11] destroy started
+release "platform" uninstalled
+namespace "iot" deleted
+azurerm_eventhub.telemetry: Destruction complete after 2s
+azurerm_monitor_data_collection_rule_association.containers: Destruction complete after 2s
+azurerm_role_assignment.pull: Destruction complete after 4s
+azurerm_monitor_data_collection_rule.containers: Destruction complete after 4s
+azurerm_postgresql_flexible_server_database.telemetry: Destruction complete after 11s
+azurerm_container_registry.acr: Destruction complete after 11s
+azurerm_key_vault_secret.platform["MONGO_PASSWORD"]: Destruction complete after 25s
+azurerm_key_vault_secret.platform["EVENTHUBS_CONNECTION"]: Destruction complete after 23s
+azurerm_key_vault_secret.platform["POSTGRES_PASSWORD"]: Destruction complete after 25s
+azurerm_key_vault_secret.platform["OPERATOR_PASSWORD"]: Destruction complete after 25s
+azurerm_key_vault_secret.platform["DEVICE_KEY"]: Destruction complete after 25s
+azurerm_key_vault_secret.platform["GRAFANA_PASSWORD"]: Destruction complete after 23s
+azurerm_key_vault_secret.platform["MQTT_ADMIN_PASSWORD"]: Destruction complete after 25s
+azurerm_key_vault_secret.platform["MQTT_BRIDGE_PASSWORD"]: Destruction complete after 25s
+azurerm_eventhub_namespace_authorization_rule.services: Destruction complete after 6s
+azurerm_key_vault.kv: Destruction complete after 17s
+azurerm_eventhub_namespace.stream: Destruction complete after 11s
+azurerm_postgresql_flexible_server.pg: Destruction complete after 1m43s
+azurerm_subnet.postgres: Destruction complete after 11s
+azurerm_private_dns_zone_virtual_network_link.postgres: Destruction complete after 2m35s
+azurerm_private_dns_zone.postgres: Destruction complete after 23s
+azurerm_kubernetes_cluster.aks: Destruction complete after 5m2s
+azurerm_subnet.aks: Destruction complete after 10s
+azurerm_log_analytics_workspace.logs: Destruction complete after 11s
+random_string.suffix: Destruction complete after 0s
+azurerm_virtual_network.vnet: Destruction complete after 11s
+azurerm_resource_group.rg: Destruction complete after 12s
+Destroy complete! Resources: 27 destroyed.
+[20:40:28] destroy finished

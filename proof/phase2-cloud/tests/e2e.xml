@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="37.462792">
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-25T20:25:50.670Z" hostname="" tests="4" failures="0" skipped="0" time="36.16" errors="0">
+<testcase name="a live value changes without a reload" classname="dashboard.spec.ts" time="9.46">
+</testcase>
+<testcase name="a spike raises an alert within five seconds and is acknowledged" classname="dashboard.spec.ts" time="9.014">
+<properties>
+<property name="alert visible after" value="2564 ms">
+</property>
+</properties>
+<system-out>
+<![CDATA[alert visible 2564 ms after the spike was requested
+]]>
+</system-out>
+</testcase>
+<testcase name="the broker rejects a disabled device until it is enabled again" classname="dashboard.spec.ts" time="11.76">
+</testcase>
+<testcase name="500 devices fit a phone" classname="dashboard.spec.ts" time="5.926">
+</testcase>
+</testsuite>
+</testsuites>

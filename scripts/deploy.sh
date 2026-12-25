@@ -40,6 +40,6 @@ for _ in $(seq 60); do
   sleep 5
 done
 echo "http://$ip" > .local/cloud-url
-for _ in $(seq 60); do curl -fsS -o /dev/null "http://$ip/healthz" && break; sleep 3; done
+for _ in $(seq 60); do curl -fsS "http://$ip/healthz" > /dev/null && break; sleep 3; done
 scripts/seed.sh
 say "deployed: http://$ip"
