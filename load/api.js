@@ -1,5 +1,5 @@
 // 20 operators use the dashboard API while the devices publish at full rate.
-import { check } from 'k6';
+import { check, sleep } from 'k6';
 import http from 'k6/http';
 
 export const options = {
@@ -29,4 +29,5 @@ export default function ({ session }) {
   ]);
   check(answers[0], { '500 devices': (r) => r.json().length >= 500 });
   check(answers[2], { 'has readings': (r) => r.json().length > 0 });
+  sleep(1); // an open page asks again every one to two seconds
 }

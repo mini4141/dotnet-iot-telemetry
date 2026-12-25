@@ -42,6 +42,7 @@ jobs:
       - run: scripts/test-all.sh e2e load drill
       - if: failure()
         run: |
+          mkdir -p ci-out
           export KUBECONFIG=$PWD/.local/kubeconfig-local
           kubectl -n iot get pods -o wide > ci-out/pods.txt
           for d in bridge processor api simulator mosquitto kafka; do kubectl -n iot logs deploy/$d --tail=300 > ci-out/$d.log; done
