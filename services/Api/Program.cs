@@ -24,6 +24,7 @@ builder.Services.AddSingleton<BrokerAccounts>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<BrokerAccounts>());
 builder.Services.AddSingleton<LagMonitor>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<LagMonitor>());
+builder.Services.AddSingleton<LatestValues>();
 builder.Services.AddHostedService<LiveValues>();
 builder.Services.AddHostedService<AlertListener>();
 builder.Services.AddSignalR();

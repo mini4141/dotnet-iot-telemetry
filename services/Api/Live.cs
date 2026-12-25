@@ -15,10 +15,18 @@ public interface ILiveClient
     Task Alert(AlertRaised alert);
 }
 
-public sealed class LiveHub : Hub<ILiveClient>;
+/// <summary>The latest value of every device since this instance started.</summary>
+public sealed class LatestValues : ConcurrentDictionary<string, LiveValue>;
+
+/// <summary>A browser gets all latest values when it connects, and after that only changes.</summary>
+public sealed class LiveHub(LatestValues latest) : Hub<ILiveClient>
+{
+    public override Task OnConnectedAsync() => Clients.Caller.Values([.. latest.Values]);
+}
 
 /// <summary>Reads the stream beside the processor and sends the latest value of each device once a second.</summary>
-public sealed class LiveValues(StreamConfig stream, IHubContext<LiveHub, ILiveClient> hub, ILogger<LiveValues> log) : BackgroundService
+public sealed class LiveValues(
+    StreamConfig stream, LatestValues latest, IHubContext<LiveHub, ILiveClient> hub, ILogger<LiveValues> log) : BackgroundService
 {
     private readonly ConcurrentDictionary<string, LiveValue> changed = new();
 
@@ -45,7 +53,7 @@ public sealed class LiveValues(StreamConfig stream, IHubContext<LiveHub, ILiveCl
             {
                 if (consumer.Assignment.Count == 0) AssignNewest(consumer, ct);
                 if (consumer.Consume(1000) is { } message && Reading.FromJson(message.Message.Value) is { } r)
-                    changed[r.DeviceId] = new(r.DeviceId, r.Value, r.Ts);
+                    changed[r.DeviceId] = latest[r.DeviceId] = new(r.DeviceId, r.Value, r.Ts);
             }
             catch (KafkaException e)
             {

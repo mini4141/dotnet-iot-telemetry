@@ -19,7 +19,8 @@ public static class Observability
     /// <summary>JSON logs, metrics pushed to Prometheus and traces to Jaeger over OTLP, and a health endpoint.</summary>
     public static WebApplicationBuilder AddObservability(this WebApplicationBuilder builder, string service)
     {
-        builder.Logging.ClearProviders().AddJsonConsole(o => o.UseUtcTimestamp = true);
+        builder.Logging.ClearProviders().AddJsonConsole(o => (o.UseUtcTimestamp, o.TimestampFormat) = (true, "O"))
+            .AddFilter("Microsoft", LogLevel.Warning).AddFilter("System", LogLevel.Warning);
         builder.Services.AddHealthChecks();
 
         var telemetry = builder.Services.AddOpenTelemetry()

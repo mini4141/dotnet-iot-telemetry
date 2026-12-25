@@ -19,7 +19,7 @@ OPERATOR_PASSWORD DEVICE_KEY POSTGRES_PASSWORD MONGO_PASSWORD MQTT_ADMIN_PASSWOR
 {{- define "databaseEnv" -}}
 {{- include "secretEnv" (list "POSTGRES_PASSWORD" "MONGO_PASSWORD") }}
 - name: POSTGRES_CONNECTION
-  value: Host={{ .Values.postgres.host }};Database=telemetry;Username=telemetry;Password=$(POSTGRES_PASSWORD);SSL Mode={{ .Values.postgres.sslMode }}
+  value: Host={{ .Values.postgres.host }};Database=telemetry;Username=telemetry;Password=$(POSTGRES_PASSWORD);SSL Mode={{ .Values.postgres.sslMode }};GSS Encryption Mode=Disable
 - name: MONGO_CONNECTION
   value: mongodb://telemetry:$(MONGO_PASSWORD)@mongo:27017/?authSource=admin
 {{- end }}

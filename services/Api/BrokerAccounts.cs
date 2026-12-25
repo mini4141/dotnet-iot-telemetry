@@ -23,15 +23,23 @@ public sealed class BrokerAccounts(
     private readonly IMqttClient mqtt = new MqttClientFactory().CreateMqttClient();
     private readonly SemaphoreSlim oneRequest = new(1);
     private readonly byte[] deviceKey = Encoding.UTF8.GetBytes(config.Required("DEVICE_KEY"));
+    private readonly TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private TaskCompletionSource<JsonNode> response = new();
 
     public string Password(string deviceId) =>
         Base64Url.EncodeToString(HMACSHA256.HashData(deviceKey, Encoding.UTF8.GetBytes(deviceId)));
 
-    public Task Provision(IEnumerable<Device> devices, CancellationToken ct) => Send(devices.SelectMany(Account), ct);
+    public Task Provision(IEnumerable<Device> devices, CancellationToken ct) => SendWhenReady(devices.SelectMany(Account), ct);
 
     /// <summary>Disabling also closes the open connection of the device.</summary>
-    public Task SetEnabled(Device device, CancellationToken ct) => Send([Switch(device)], ct);
+    public Task SetEnabled(Device device, CancellationToken ct) => SendWhenReady([Switch(device)], ct);
+
+    /// <summary>Requests that arrive before the first complete write of all accounts wait for it.</summary>
+    private async Task SendWhenReady(IEnumerable<JsonObject> commands, CancellationToken ct)
+    {
+        await ready.Task.WaitAsync(TimeSpan.FromSeconds(45), ct);
+        await Send(commands, ct);
+    }
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -55,7 +63,8 @@ public sealed class BrokerAccounts(
                     await Send(BridgeAccount(), ct);
                     await using var db = await dbs.CreateDbContextAsync(ct);
                     var devices = await db.Devices.AsNoTracking().ToListAsync(ct);
-                    await Provision(devices, ct);
+                    await Send(devices.SelectMany(Account), ct);
+                    ready.TrySetResult();
                     log.LogInformation("Broker accounts are up to date for {Count} devices", devices.Count);
                 }
                 catch (Exception e) when (e is not OperationCanceledException || !ct.IsCancellationRequested)

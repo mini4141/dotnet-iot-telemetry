@@ -7,7 +7,7 @@ x-env: &env
   MQTT_BRIDGE_PASSWORD: ${MQTT_BRIDGE_PASSWORD}
   DEVICE_KEY: ${DEVICE_KEY}
   OPERATOR_PASSWORD: ${OPERATOR_PASSWORD}
-  POSTGRES_CONNECTION: Host=postgres;Database=telemetry;Username=telemetry;Password=${POSTGRES_PASSWORD}
+  POSTGRES_CONNECTION: Host=postgres;Database=telemetry;Username=telemetry;Password=${POSTGRES_PASSWORD};GSS Encryption Mode=Disable
   MONGO_CONNECTION: mongodb://telemetry:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
   OTLP_METRICS_URL: http://prometheus:9090/api/v1/otlp/v1/metrics
 services:

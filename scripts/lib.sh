@@ -26,7 +26,7 @@ say() { echo "[$(date -u +%H:%M:%S)] $*"; }
 kc() { kubectl -n "$NS" "$@"; }
 # json <javascript expression over j>, reads JSON on stdin
 json() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(eval(process.argv[1]))})' "$1"; }
-local_env() { grep "^$1=" .local/.env | cut -d= -f2-; }
+local_env() { grep "^$1=" "$ROOT/.local/.env" | cut -d= -f2-; }
 
 make_env() {
   [ -f .local/.env ] && return 0
