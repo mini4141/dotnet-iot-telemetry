@@ -36,9 +36,10 @@ test('the broker rejects a disabled device until it is enabled again', async ({ 
   const device = 'bilbao-motor-006';
   await page.goto('/devices');
   await page.getByLabel('Search').fill(device);
-  await page.getByRole('button', { name: 'Disable' }).click();
+  const row = page.getByRole('row').filter({ hasText: device });
+  await row.getByRole('button', { name: 'Disable' }).click();
   await expect.poll(() => simulator('stats').rejected, { timeout: 30_000 }).toContain(device);
-  await page.getByRole('button', { name: 'Enable' }).click();
+  await row.getByRole('button', { name: 'Enable' }).click();
   await expect.poll(() => simulator('stats').rejected, { timeout: 30_000 }).not.toContain(device);
 });
 

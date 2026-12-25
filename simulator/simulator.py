@@ -46,6 +46,10 @@ class Fleet:
         self.spikes: dict[str, float] = {}
         self.size = len(SITES) * PER_SITE
 
+    def interval(self) -> float:
+        """Seconds between two readings of one device."""
+        return self.size / self.rate if self.rate > 0 else math.inf
+
     def stats(self) -> dict:
         return {"published": self.published, "connected": self.connected, "rejected": sorted(self.rejected), "rate": self.rate}
 
@@ -94,15 +98,15 @@ async def run_device(device: dict, connecting: asyncio.Semaphore) -> None:
             fleet.connected += 1
             fleet.rejected.discard(device["id"])
             await asyncio.sleep(random.uniform(0, 1))
-            due = time.monotonic()
+            last = time.monotonic()
             while True:
                 if payload is None:
-                    if fleet.rate <= 0:
-                        await asyncio.sleep(0.2)
-                        due = time.monotonic()
-                        continue
-                    due = max(due + fleet.size / fleet.rate, time.monotonic() - 2)
-                    await asyncio.sleep(min(max(0, due - time.monotonic()), 30))
+                    # Short naps, so that a new rate counts at once and not after the current interval.
+                    while (due := last + fleet.interval()) > time.monotonic():
+                        if due == math.inf:
+                            last = time.monotonic()  # paused: nothing to catch up afterwards
+                        await asyncio.sleep(min(due - time.monotonic(), 0.5))
+                    last = max(due, time.monotonic() - 2)  # catch up at most two seconds
                     seq += 1
                     payload = json.dumps({"seq": seq, "ts": datetime.now(UTC).isoformat(), "value": measure(device, phase)})
                 await client.publish(topic, payload, qos=1)
