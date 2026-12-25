@@ -1,0 +1,31 @@
+[20:04:16] starting from a new processor pod, so that earlier crashes do not delay its restarts
+[20:04:21] pausing the devices
+[20:04:32] start: published 216675, MongoDB 695880, PostgreSQL rollups 695880
+[20:04:32] load: 1000 readings per second for 60 s
+[20:04:33] waiting readings: 0
+[20:04:37] waiting readings: 310
+[20:04:40] waiting readings: 315
+[20:04:44] SIGKILL sent to the processor, waiting readings: 500
+[20:04:45] waiting readings: 945
+[20:04:48] waiting readings: 2945
+[20:04:52] waiting readings: 6945
+[20:04:55] waiting readings: 9993
+[20:04:59] waiting readings: 100
+[20:05:03] SIGKILL sent to the processor, waiting readings: 552
+[20:05:04] waiting readings: 552
+[20:05:07] waiting readings: 4126
+[20:05:11] waiting readings: 8172
+[20:05:15] waiting readings: 12184
+[20:05:18] waiting readings: 14184
+[20:05:22] waiting readings: 18220
+[20:05:25] waiting readings: 17254
+[20:05:29] waiting readings: 462
+[20:05:32] load ended, waiting for the stream to drain
+[20:05:42] drained and quiet after 10 s
+
+published by the devices      60080 (1001 per second)
+stored in MongoDB             60080
+counted in PostgreSQL rollups 60080
+processor crashes             2
+most readings waiting         18220
+PASS no reading was lost and none was counted twice

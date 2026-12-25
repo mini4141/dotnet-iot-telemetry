@@ -25,7 +25,8 @@ public sealed class ProcessorWorker(
     private static readonly Counter<long> Stored = Observability.Meter.CreateCounter<long>("telemetry.readings.stored");
     private static readonly Counter<long> Skipped = Observability.Meter.CreateCounter<long>("telemetry.readings.skipped");
     private static readonly Counter<long> Alerts = Observability.Meter.CreateCounter<long>("telemetry.alerts.raised");
-    private static readonly Histogram<double> BatchTime = Observability.Meter.CreateHistogram<double>("telemetry.batch.duration", "s");
+    private static readonly Histogram<double> BatchTime = Observability.Meter.CreateHistogram("telemetry.batch.duration", "s",
+        advice: new InstrumentAdvice<double> { HistogramBucketBoundaries = [0.01, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5, 1, 2, 5] });
 
     protected override Task ExecuteAsync(CancellationToken ct) => Task.Factory.StartNew(
         () => Run(ct), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default).Unwrap();

@@ -10,7 +10,7 @@ const open = (width: number, height: number) =>
 const shot = (page: Page, name: string, fullPage = false) => page.screenshot({ path: `${out}/${name}.png`, fullPage });
 
 if (what === 'grafana') {
-  const page = await open(1440, 1000);
+  const page = await open(1440, 1140);
   await page.goto(`${process.env.GRAFANA_URL}/login`);
   await page.getByTestId('data-testid Username input field').fill('admin');
   await page.getByTestId('data-testid Password input field').fill(process.env.GRAFANA_PASSWORD ?? '');

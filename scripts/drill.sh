@@ -21,12 +21,17 @@ settle() { # no new readings, and nothing waits
 }
 snapshot() { echo "$(simulator stats | json j.published) $(api '/api/stats?exact=true' | json '`${j.raw} ${j.rolledUp}`')"; }
 kill_processor() {
+  [ "$(kc get pod -l app=processor -o jsonpath='{.items[0].status.containerStatuses[0].ready}')" = true ] || return 1
   # shellcheck disable=SC2016
   kc exec deploy/processor -- sh -c 'for p in /proc/[0-9]*; do read -r n < "$p/comm" && [ "$n" = dotnet ] && kill -9 "${p#/proc/}"; done' > /dev/null 2>&1 || true
   say "SIGKILL sent to the processor, waiting readings: $(lag)"
 }
 restarts() { kc get pod -l app=processor -o json | json 'j.items.reduce((n, p) => n + p.status.containerStatuses[0].restartCount, 0)'; }
 
+say "starting from a new processor pod, so that earlier crashes do not delay its restarts"
+kc rollout restart deploy/processor > /dev/null
+kc rollout status deploy/processor --timeout=120s > /dev/null
+kc wait --for=delete pod -l app=processor,pod-template-hash!="$(kc get rs -l app=processor --sort-by=.metadata.creationTimestamp -o json | json 'j.items.at(-1).metadata.labels["pod-template-hash"]')" --timeout=60s > /dev/null
 say "pausing the devices"
 simulator rate 0 > /dev/null
 settle
@@ -40,8 +45,7 @@ say "load: $RATE readings per second for $LOAD s"
 while [ $((SECONDS - began)) -lt "$LOAD" ]; do
   at=$((SECONDS - began))
   if { [ "$kills" = 0 ] && [ "$at" -ge 10 ]; } || { [ "$kills" = 1 ] && [ "$at" -ge 28 ]; }; then
-    kill_processor
-    kills=$((kills + 1))
+    if kill_processor; then kills=$((kills + 1)); fi
   fi
   now="$(lag)"
   if [ "$now" -gt "$peak" ]; then peak="$now"; fi

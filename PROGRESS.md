@@ -11,35 +11,35 @@ Cloud window: not started.
 
 ## Phases
 
-- [ ] Phase 0, scaffold
-- [ ] Phase 1, local
+- [x] Phase 0, scaffold
+- [x] Phase 1, local
 - [ ] Phase 2, cloud showcase
 - [ ] Phase 3, destroy
 - [ ] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
-- [ ] .NET and C# backend services and REST APIs: `services/`
-- [ ] Angular and TypeScript web application: `web/`
-- [ ] SQL, data models, high-volume data: `services/Shared/Data/`, `services/Processor/BatchWriter.cs`
-- [ ] Microservices and messaging integrations: `services/Bridge/`, `services/Processor/`
-- [ ] Docker: `services/Dockerfile`, `web/Dockerfile`, `simulator/Dockerfile`
-- [ ] Automated testing and good engineering practice: `tests/`, `.github/workflows/ci.yml`
+- [x] .NET and C# backend services and REST APIs: `services/`
+- [x] Angular and TypeScript web application: `web/`
+- [x] SQL, data models, high-volume data: `services/Shared/Data/`, `services/Processor/BatchWriter.cs`
+- [x] Microservices and messaging integrations: `services/Bridge/`, `services/Processor/`
+- [x] Docker: `services/Dockerfile`, `web/Dockerfile`, `simulator/Dockerfile`
+- [x] Automated testing and good engineering practice: `tests/`, `.github/workflows/ci.yml`
 - [ ] Azure and Kubernetes: `infra/`, `charts/iot-telemetry/`
-- [ ] Python: `simulator/`
-- [ ] MQTT and IoT: `services/Api/BrokerAccounts.cs`, `simulator/`
-- [ ] MongoDB: `services/Shared/Stores.cs`
-- [ ] Event-driven and streaming data: `services/Shared/StreamConfig.cs`
-- [ ] Git: Conventional Commits
+- [x] Python: `simulator/`
+- [x] MQTT and IoT: `services/Api/BrokerAccounts.cs`, `simulator/`
+- [x] MongoDB: `services/Shared/Stores.cs`
+- [x] Event-driven and streaming data: `services/Shared/StreamConfig.cs`
+- [x] Git: Conventional Commits
 
 ## Phase 1 proof (SPECS.md section 9)
 
-- [ ] `tests/`: xUnit, Vitest, Playwright and k6 reports
-- [ ] `logs/`: load, restart drill with counts, simulator, MongoDB counts
-- [ ] `screenshots/01-overview.png`
-- [ ] `screenshots/02-device-chart.png`
-- [ ] `screenshots/03-grafana-lag.png`
-- [ ] `screenshots/04-mobile.png`
+- [x] `tests/`: xUnit, Vitest, Playwright and k6 reports
+- [x] `logs/`: load, restart drill with counts, simulator, MongoDB counts
+- [x] `screenshots/01-overview.png`
+- [x] `screenshots/02-device-chart.png`
+- [x] `screenshots/03-grafana-lag.png`
+- [x] `screenshots/04-mobile.png`
 
 ## Phase 2 proof (SPECS.md section 10)
 

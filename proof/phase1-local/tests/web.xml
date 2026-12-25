@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="0.1708887">
+    <testsuite name="src/app/alert-list.spec.ts" timestamp="2026-12-25T19:57:16.906Z" hostname="local" tests="2" failures="0" errors="0" skipped="0" time="0.1631067">
+        <testcase classname="src/app/alert-list.spec.ts" name="AlertList &gt; shows value and limit, and acknowledges" time="0.1467408">
+        </testcase>
+        <testcase classname="src/app/alert-list.spec.ts" name="AlertList &gt; says so when nothing is open" time="0.0134451">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/device.spec.ts" timestamp="2026-12-25T19:57:16.908Z" hostname="local" tests="2" failures="0" errors="0" skipped="0" time="0.007782">
+        <testcase classname="src/app/device.spec.ts" name="slide &gt; keeps two minutes, in order and without repeats" time="0.0042495">
+        </testcase>
+        <testcase classname="src/app/device.spec.ts" name="shade &gt; gets darker towards the limit" time="0.000797">
+        </testcase>
+    </testsuite>
+</testsuites>

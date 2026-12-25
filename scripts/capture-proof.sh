@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Runs the tests against the running stack and saves reports, logs and screenshots:
-# capture-proof.sh phase1-local | phase2-cloud
+# capture-proof.sh phase1-local | phase2-cloud [tests screenshots logs]
 PHASE="${1:?phase1-local or phase2-cloud}"
+shift
+STEPS=" ${*:-tests screenshots logs} "
 [ "$PHASE" = phase2-cloud ] && export TARGET=cloud
 source "$(dirname "$0")/lib.sh"
 PROOF="$ROOT/proof/$PHASE"
@@ -15,20 +17,27 @@ if [ "$TARGET" = cloud ]; then
   GRAFANA_URL=http://localhost:8301
 fi
 
-[ "$TARGET" = cloud ] || OUT="$PROOF/tests" scripts/test-all.sh static unit web integration > "$PROOF/tests/run.txt" 2>&1
-OUT="$PROOF/tests" scripts/test-all.sh e2e load drill
-mv "$PROOF/tests/load.txt" "$PROOF/logs/load.txt"
-mv "$PROOF/tests/drill.txt" "$PROOF/logs/$([ "$TARGET" = cloud ] && echo cloud-drill || echo drill).txt"
+if [[ "$STEPS" = *" tests "* ]]; then
+  [ "$TARGET" = cloud ] || OUT="$PROOF/tests" scripts/test-all.sh static unit web integration > "$PROOF/tests/run.txt" 2>&1
+  OUT="$PROOF/tests" scripts/test-all.sh e2e load drill
+  # Reports name the machine and its folders.
+  sed -i -E -e 's#[A-Za-z]:[\\/]+Users[\\/][^"<> ]*dotnet-iot-telemetry#.#g' -e "s#$(hostname)#local#gI" -e "s#[A-Za-z0-9_.-]*[\\\\]$USERNAME#local#gI" -e "s#\\b$USERNAME\\b#local#gI" "$PROOF"/tests/*
+  mv "$PROOF/tests/load.txt" "$PROOF/logs/load.txt"
+  mv "$PROOF/tests/drill.txt" "$PROOF/logs/$([ "$TARGET" = cloud ] && echo cloud-drill || echo drill).txt"
+fi
 
-say "screenshots"
-(cd tests/e2e && node capture.ts "$PROOF/screenshots" grafana && node capture.ts "$PROOF/screenshots" overview)
+if [[ "$STEPS" = *" screenshots "* ]]; then
+  say "screenshots"
+  (cd tests/e2e && node capture.ts "$PROOF/screenshots" grafana && node capture.ts "$PROOF/screenshots" overview)
+fi
 
+[[ "$STEPS" = *" logs "* ]] || exit 0
 say "logs"
 kc logs deploy/simulator --tail=40 > "$PROOF/logs/simulator.txt"
 {
   echo "# readings collection in MongoDB"
   # shellcheck disable=SC2016
-  kc exec mongo-0 -- sh -c 'mongosh --quiet -u telemetry -p "$MONGO_INITDB_ROOT_PASSWORD" telemetry --eval "
+  kc exec mongo-0 -- sh -c 'mongosh --quiet -u telemetry -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin telemetry --eval "
     print(\"documents: \" + db.readings.countDocuments({}));
     print(\"devices: \" + db.readings.distinct(\"deviceId\").length);
     print(\"indexes:\"); printjson(db.readings.getIndexes());

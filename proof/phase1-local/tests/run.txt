@@ -1,0 +1,97 @@
+[19:56:08] == static
+
+> web@0.1.0 lint .\web
+> biome check .
+
+Checked 29 files in 35ms. No fixes applied.
+==> Linting charts/iot-telemetry
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+[19:56:42] == unit
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 10.0.15)
+  Discovering: Unit
+  Discovered:  Unit
+  Starting:    Unit
+  Finished:    Unit (ID = 'e799cb1ecbb6443cb0ca555281cc80e8dbc905d1d87dfff630e1bb2c2ec46b7f')
+=== TEST EXECUTION SUMMARY ===
+   Unit  Total: 3, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 0.686s
+[19:56:52] == web
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m./web[39m
+
+ [32m✓[39m src/app/device.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/app/alert-list.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 02:57:05
+[2m   Duration [22m 7.05s[2m (transform 723ms, setup 3.64s, collect 916ms, tests 171ms, environment 5.64s, prepare 7.13s)[22m
+
+JUNIT report written to ./proof/phase1-local/tests/web.xml
+[19:57:17] == integration
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 10.0.15)
+  Discovering: Integration
+  Discovered:  Integration
+  Starting:    Integration
+[testcontainers.org 00:00:00.39] Connected to Docker:
+  Host: npipe://./pipe/docker_engine
+  Server Version: 29.10.1
+  Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15.62 GB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+[testcontainers.org 00:00:01.10] Docker container 08cd79006b29 created
+[testcontainers.org 00:00:01.31] Start Docker container 08cd79006b29
+[testcontainers.org 00:00:02.19] Wait for Docker container 08cd79006b29 to complete readiness checks
+[testcontainers.org 00:00:03.34] Docker container 08cd79006b29 ready
+[testcontainers.org 00:00:03.83] Docker container cd35bbfd88df created
+[testcontainers.org 00:00:03.86] Docker container 545eb2a9b2b5 created
+[testcontainers.org 00:00:03.90] Start Docker container cd35bbfd88df
+[testcontainers.org 00:00:03.91] Docker container bb482ac9b1ee created
+[testcontainers.org 00:00:03.94] Start Docker container 545eb2a9b2b5
+[testcontainers.org 00:00:03.96] Start Docker container bb482ac9b1ee
+[testcontainers.org 00:00:05.56] Wait for Docker container cd35bbfd88df to complete readiness checks
+[testcontainers.org 00:00:05.99] Wait for Docker container bb482ac9b1ee to complete readiness checks
+[testcontainers.org 00:00:06.11] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container bb482ac9b1ee
+[testcontainers.org 00:00:06.23] Add file to tar archive: Content length: 126 byte(s), Target file: "/testcontainers.sh", UID: 0, GID: 0, Mode: 0755
+[testcontainers.org 00:00:06.27] Copy tar archive to container: Content length: 126 byte(s), Docker container: 545eb2a9b2b5
+[testcontainers.org 00:00:06.35] Add file to tar archive: Content length: 1 byte(s), Target file: "/testcontainers.ready", UID: 0, GID: 0, Mode: 0666
+[testcontainers.org 00:00:06.35] Copy tar archive to container: Content length: 1 byte(s), Docker container: 545eb2a9b2b5
+[testcontainers.org 00:00:06.46] Wait for Docker container 545eb2a9b2b5 to complete readiness checks
+[testcontainers.org 00:00:07.93] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container bb482ac9b1ee
+[testcontainers.org 00:00:09.43] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container bb482ac9b1ee
+[testcontainers.org 00:00:10.72] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container bb482ac9b1ee
+[testcontainers.org 00:00:11.94] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container bb482ac9b1ee
+[testcontainers.org 00:00:12.14] Docker container bb482ac9b1ee ready
+[testcontainers.org 00:00:16.51] Docker container cd35bbfd88df ready
+[testcontainers.org 00:00:17.55] Docker container 545eb2a9b2b5 ready
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: .\tests\Integration\bin\Debug\net10.0
+info: IotTelemetry.Processor.ProcessorWorker[0]
+      Assigned partitions 0
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: .\tests\Integration\bin\Debug\net10.0
+info: IotTelemetry.Processor.ProcessorWorker[0]
+      Assigned partitions 0
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[testcontainers.org 00:00:23.94] Delete Docker container 545eb2a9b2b5
+[testcontainers.org 00:00:24.45] Delete Docker container cd35bbfd88df
+[testcontainers.org 00:00:24.86] Delete Docker container bb482ac9b1ee
+  Finished:    Integration (ID = 'bbe66f14ba1498edee89a73546540b01ff6ec30cdbc1599d0b012fe21bebf248')
+=== TEST EXECUTION SUMMARY ===
+   Integration  Total: 1, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 25.967s
+[19:57:52] all green

@@ -1,0 +1,56 @@
+# readings collection in MongoDB
+documents: 785460
+devices: 500
+indexes:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      deviceId: 1,
+      seq: -1
+    },
+    name: 'device_seq',
+    unique: true
+  }
+]
+readings per site:
+[
+  {
+    _id: 'bilbao',
+    readings: 156951
+  },
+  {
+    _id: 'gdansk',
+    readings: 157167
+  },
+  {
+    _id: 'hamburg',
+    readings: 157328
+  },
+  {
+    _id: 'rotterdam',
+    readings: 157155
+  },
+  {
+    _id: 'trieste',
+    readings: 156859
+  }
+]
+latest reading:
+[
+  {
+    _id: ObjectId('6b2eccdf7310a4833f207093'),
+    deviceId: 'gdansk-compressor-064',
+    site: 'gdansk',
+    seq: Long('1798228563217'),
+    ts: ISODate('2026-12-25T20:06:55.249Z'),
+    value: 7.07
+  }
+]

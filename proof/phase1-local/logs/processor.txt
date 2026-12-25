@@ -1,0 +1,4 @@
+# processor after the drill: it was killed and continued
+{"Timestamp":"2026-12-25T20:04:54.0084818\u002B00:00","EventId":0,"LogLevel":"Information","Category":"IotTelemetry.Processor.ProcessorWorker","Message":"Assigned partitions 0,1,2","State":{"Partitions":"0,1,2","{OriginalFormat}":"Assigned partitions {Partitions}"}}
+--- the process that replaced it
+{"Timestamp":"2026-12-25T20:05:23.7124831\u002B00:00","EventId":0,"LogLevel":"Information","Category":"IotTelemetry.Processor.ProcessorWorker","Message":"Assigned partitions 0,1,2","State":{"Partitions":"0,1,2","{OriginalFormat}":"Assigned partitions {Partitions}"}}

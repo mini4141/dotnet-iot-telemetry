@@ -1,0 +1,3 @@
+# one reading from MQTT to the databases, as recorded by OpenTelemetry
+002d78da bridge     bridge forward               12.7 ms  device.id=trieste-compressor-088 device.seq=1798228563246
+002d78da processor  processor store batch        62.0 ms  batch.size=260 device.id=trieste-compressor-088

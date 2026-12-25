@@ -1,0 +1,28 @@
+NAME                             READY   STATUS    RESTARTS       AGE     IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/api-7bf6d66794-h6glc         1/1     Running   0              11m     10.244.0.26   iot-telemetry-control-plane   <none>           <none>
+pod/bridge-89687b4f7-t7ms8       1/1     Running   0              11m     10.244.0.28   iot-telemetry-control-plane   <none>           <none>
+pod/grafana-c449fdc9-4nlc7       1/1     Running   0              4m37s   10.244.0.30   iot-telemetry-control-plane   <none>           <none>
+pod/jaeger-69f6f56b7c-59twt      1/1     Running   1 (44m ago)    5h38m   10.244.0.15   iot-telemetry-control-plane   <none>           <none>
+pod/kafka-5bf86bf68f-t9w7p       1/1     Running   1 (44m ago)    5h38m   10.244.0.13   iot-telemetry-control-plane   <none>           <none>
+pod/mongo-0                      1/1     Running   1 (44m ago)    5h38m   10.244.0.6    iot-telemetry-control-plane   <none>           <none>
+pod/mosquitto-588bb47595-g7tvw   1/1     Running   1 (44m ago)    5h38m   10.244.0.2    iot-telemetry-control-plane   <none>           <none>
+pod/postgres-85b4746b9d-nchvz    1/1     Running   1 (44m ago)    5h38m   10.244.0.11   iot-telemetry-control-plane   <none>           <none>
+pod/processor-69c69bf87d-gv9gw   1/1     Running   2 (116s ago)   2m42s   10.244.0.31   iot-telemetry-control-plane   <none>           <none>
+pod/prometheus-5cd44f67-pfkvf    1/1     Running   1 (44m ago)    5h38m   10.244.0.7    iot-telemetry-control-plane   <none>           <none>
+pod/simulator-6d5c847d8c-l7ff5   1/1     Running   0              10m     10.244.0.29   iot-telemetry-control-plane   <none>           <none>
+pod/web-55449589dc-w25d7         1/1     Running   0              11m     10.244.0.27   iot-telemetry-control-plane   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)              AGE     SELECTOR
+service/api          ClusterIP   10.96.85.200    <none>        8080/TCP             5h38m   app=api
+service/grafana      NodePort    10.96.196.112   <none>        3000:30300/TCP       5h38m   app=grafana
+service/jaeger       ClusterIP   10.96.1.115     <none>        16686/TCP,4318/TCP   5h38m   app=jaeger
+service/kafka        ClusterIP   10.96.33.109    <none>        9092/TCP             5h38m   app=kafka
+service/mongo        ClusterIP   10.96.78.117    <none>        27017/TCP            5h38m   app=mongo
+service/mosquitto    ClusterIP   10.96.137.218   <none>        1883/TCP             5h38m   app=mosquitto
+service/postgres     ClusterIP   10.96.156.248   <none>        5432/TCP             5h38m   app=postgres
+service/prometheus   ClusterIP   10.96.74.103    <none>        9090/TCP             5h38m   app=prometheus
+service/simulator    ClusterIP   10.96.119.92    <none>        8000/TCP             5h38m   app=simulator
+service/web          NodePort    10.96.14.27     <none>        80:30080/TCP         5h38m   app=web
+
+NAME                     READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/mongo   1/1     5h38m   mongo        mongo:8.0
