@@ -15,10 +15,10 @@ static() {
 }
 unit() { dotnet run --project tests/Unit -- -result-junit "$OUT/unit.xml"; }
 integration() { dotnet run --project tests/Integration -- -result-junit "$OUT/integration.xml"; }
-web() { (cd web && pnpm install --frozen-lockfile --silent && pnpm test --reporter=default --reporter=junit --outputFile.junit="$OUT/web.xml"); }
+web() { (cd web && pnpm install --frozen-lockfile --silent && pnpm exec vitest run --reporter=default --reporter=junit --outputFile.junit="$OUT/web.xml"); }
 e2e() {
   (cd tests/e2e && pnpm install --frozen-lockfile --silent && { [ -z "${CI:-}" ] || pnpm playwright install --with-deps --only-shell chromium; } &&
-    OPERATOR_PASSWORD="$(local_env OPERATOR_PASSWORD)" REPORT="$OUT/e2e.xml" pnpm playwright test)
+    OPERATOR_PASSWORD="$(local_env OPERATOR_PASSWORD)" REPORT="$OUT/e2e.xml" pnpm playwright test 2>&1 | tee "$OUT/e2e.txt")
 }
 load() { scripts/load.sh "${RATE:-1000}" 2>&1 | tee "$OUT/load.txt"; }
 drill() { scripts/drill.sh "${RATE:-1000}" 2>&1 | tee "$OUT/drill.txt"; }
