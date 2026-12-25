@@ -1,0 +1,7 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.0",
+  "devDependencies": { "@playwright/test": "1.63.0", "@types/node": "^22.0.0" }
+}

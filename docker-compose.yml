@@ -1,0 +1,67 @@
+# The quick development path. scripts/dev-up.sh runs the same images on kind with the Helm chart.
+name: dotnet-iot-telemetry
+x-env: &env
+  KAFKA_BOOTSTRAP: kafka:9092
+  MQTT_HOST: mosquitto
+  MQTT_ADMIN_PASSWORD: ${MQTT_ADMIN_PASSWORD}
+  MQTT_BRIDGE_PASSWORD: ${MQTT_BRIDGE_PASSWORD}
+  DEVICE_KEY: ${DEVICE_KEY}
+  OPERATOR_PASSWORD: ${OPERATOR_PASSWORD}
+  POSTGRES_CONNECTION: Host=postgres;Database=telemetry;Username=telemetry;Password=${POSTGRES_PASSWORD}
+  MONGO_CONNECTION: mongodb://telemetry:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
+  OTLP_METRICS_URL: http://prometheus:9090/api/v1/otlp/v1/metrics
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    command: ["sh", "/config/mosquitto-start.sh"]
+    environment: { MQTT_ADMIN_PASSWORD: "${MQTT_ADMIN_PASSWORD}" }
+    volumes: ["./charts/iot-telemetry/files:/config:ro"]
+  kafka:
+    image: apache/kafka:4.0.0
+    environment: &kafka
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  mongo:
+    image: mongo:8.0
+    environment: { MONGO_INITDB_ROOT_USERNAME: telemetry, MONGO_INITDB_ROOT_PASSWORD: "${MONGO_PASSWORD}" }
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: telemetry, POSTGRES_DB: telemetry, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+  migrate:
+    image: iot-telemetry/api:dev
+    command: ["dotnet", "Api.dll", "migrate"]
+    environment: *env
+    depends_on: [postgres]
+  bridge:
+    image: iot-telemetry/bridge:dev
+    environment: *env
+    depends_on: [mosquitto, kafka]
+    restart: on-failure
+  processor:
+    image: iot-telemetry/processor:dev
+    environment: *env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  api:
+    image: iot-telemetry/api:dev
+    environment: *env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  simulator:
+    image: iot-telemetry/simulator:dev
+    environment: { API_URL: "http://api:8080", MQTT_HOST: mosquitto, OPERATOR_PASSWORD: "${OPERATOR_PASSWORD}", RATE: 100 }
+    depends_on: [api]
+  web:
+    image: iot-telemetry/web:dev
+    ports: ["127.0.0.1:8088:8080"]
+    depends_on: [api]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/config/prometheus.yml", "--web.enable-otlp-receiver"]
+    volumes: ["./charts/iot-telemetry/files:/config:ro"]

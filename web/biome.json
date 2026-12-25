@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["src/**", "*.json", "*.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "javascript": { "formatter": { "quoteStyle": "single" }, "parser": { "unsafeParameterDecoratorsEnabled": true } },
+  "linter": { "rules": { "style": { "useImportType": "off" } } }
+}

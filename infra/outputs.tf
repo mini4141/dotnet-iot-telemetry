@@ -1,0 +1,10 @@
+output "aks" { value = azurerm_kubernetes_cluster.aks.name }
+output "acr" { value = azurerm_container_registry.acr.name }
+output "registry" { value = azurerm_container_registry.acr.login_server }
+output "key_vault" { value = azurerm_key_vault.kv.name }
+output "key_vault_identity" { value = azurerm_kubernetes_cluster.aks.key_vault_secrets_provider[0].secret_identity[0].client_id }
+output "tenant_id" { value = data.azurerm_client_config.me.tenant_id }
+output "kafka_bootstrap" { value = "${azurerm_eventhub_namespace.stream.name}.servicebus.windows.net:9093" }
+output "eventhub_namespace_id" { value = azurerm_eventhub_namespace.stream.id }
+output "postgres_host" { value = azurerm_postgresql_flexible_server.pg.fqdn }
+output "workspace_id" { value = azurerm_log_analytics_workspace.logs.workspace_id }

@@ -1,0 +1,201 @@
+{{- /* Brokers, databases and monitoring that run in the cluster */ -}}
+{{- $ports := dict "mosquitto" (list 1883) "mongo" (list 27017) "prometheus" (list 9090) "jaeger" (list 16686 4318) }}
+{{- if .Values.local.kafka }}{{ $_ := set $ports "kafka" (list 9092) }}{{ end }}
+{{- if .Values.local.postgres }}{{ $_ := set $ports "postgres" (list 5432) }}{{ end }}
+{{- range $name, $list := $ports }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "labels" $ | nindent 4 }}
+spec:
+  selector: { app: {{ $name }} }
+  ports:
+  {{- range $list }}
+    - { name: p{{ . }}, port: {{ . }} }
+  {{- end }}
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.grafana.serviceType }}
+  selector: { app: grafana }
+  ports:
+    - port: 3000
+      {{- if eq .Values.grafana.serviceType "NodePort" }}
+      nodePort: {{ .Values.grafana.nodePort }}
+      {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mosquitto
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: mosquitto } }
+  template:
+    metadata: { labels: { app: mosquitto } }
+    spec:
+      containers:
+        - name: mosquitto
+          image: eclipse-mosquitto:2.0
+          command: ["sh", "/config/mosquitto-start.sh"]
+          env: {{- include "secretEnv" (list "MQTT_ADMIN_PASSWORD") | nindent 12 }}
+          readinessProbe: { tcpSocket: { port: 1883 }, periodSeconds: 10 }
+          resources: { requests: { cpu: 100m, memory: 64Mi }, limits: { memory: 384Mi } }
+          volumeMounts:
+            - { name: files, mountPath: /config }
+            - { name: data, mountPath: /mosquitto/data }
+      volumes:
+        - { name: files, configMap: { name: platform-files } }
+        - { name: data, emptyDir: {} }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  serviceName: mongo
+  selector: { matchLabels: { app: mongo } }
+  template:
+    metadata: { labels: { app: mongo } }
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:8.0
+          args: ["--wiredTigerCacheSizeGB", "0.5"]
+          env:
+            - { name: MONGO_INITDB_ROOT_USERNAME, value: telemetry }
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: platform-secrets, key: MONGO_PASSWORD } }
+          readinessProbe: { tcpSocket: { port: 27017 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 200m, memory: 256Mi }, limits: { memory: 1Gi } }
+          volumeMounts: [{ name: data, mountPath: /data/db, subPath: db }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 4Gi } } }
+{{- if .Values.local.postgres }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: postgres } }
+  template:
+    metadata: { labels: { app: postgres } }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - { name: POSTGRES_USER, value: telemetry }
+            - { name: POSTGRES_DB, value: telemetry }
+            {{- include "secretEnv" (list "POSTGRES_PASSWORD") | nindent 12 }}
+          readinessProbe: { tcpSocket: { port: 5432 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+      volumes: [{ name: data, emptyDir: {} }]
+{{- end }}
+{{- if .Values.local.kafka }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: kafka } }
+  template:
+    metadata: { labels: { app: kafka } }
+    spec:
+      enableServiceLinks: false # KAFKA_PORT and the like would be read as broker settings
+      containers:
+        - name: kafka
+          image: apache/kafka:4.0.0
+          env:
+            - { name: KAFKA_NODE_ID, value: "1" }
+            - { name: KAFKA_PROCESS_ROLES, value: "broker,controller" }
+            - { name: KAFKA_LISTENERS, value: "PLAINTEXT://:9092,CONTROLLER://:9093" }
+            - { name: KAFKA_ADVERTISED_LISTENERS, value: "PLAINTEXT://kafka:9092" }
+            - { name: KAFKA_CONTROLLER_LISTENER_NAMES, value: CONTROLLER }
+            - { name: KAFKA_CONTROLLER_QUORUM_VOTERS, value: "1@localhost:9093" }
+            - { name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP, value: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT" }
+            - { name: KAFKA_NUM_PARTITIONS, value: "3" }
+            - { name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR, value: "1" }
+            - { name: KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS, value: "0" }
+            - { name: KAFKA_HEAP_OPTS, value: "-Xmx512m -Xms256m" }
+          readinessProbe: { tcpSocket: { port: 9092 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 200m, memory: 512Mi }, limits: { memory: 1Gi } }
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: prometheus } }
+  template:
+    metadata: { labels: { app: prometheus } }
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.5.0
+          args: ["--config.file=/config/prometheus.yml", "--web.enable-otlp-receiver"]
+          readinessProbe: { httpGet: { path: /-/ready, port: 9090 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 512Mi } }
+          volumeMounts: [{ name: files, mountPath: /config }]
+      volumes: [{ name: files, configMap: { name: platform-files } }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: jaeger } }
+  template:
+    metadata: { labels: { app: jaeger } }
+    spec:
+      containers:
+        - name: jaeger
+          image: jaegertracing/jaeger:2.10.0
+          readinessProbe: { httpGet: { path: /, port: 16686 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 768Mi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: grafana } }
+  template:
+    metadata: { labels: { app: grafana } }
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:12.1.0
+          env:
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: platform-secrets, key: GRAFANA_PASSWORD } }
+            - { name: GF_ANALYTICS_REPORTING_ENABLED, value: "false" }
+            - { name: GF_ANALYTICS_CHECK_FOR_UPDATES, value: "false" }
+            - { name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true" }
+          readinessProbe: { httpGet: { path: /api/health, port: 3000 }, periodSeconds: 5 }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 512Mi } }
+          volumeMounts:
+            - { name: files, mountPath: /etc/grafana/provisioning/datasources/datasources.yml, subPath: datasources.yml }
+            - { name: files, mountPath: /etc/grafana/provisioning/dashboards/dashboards.yml, subPath: dashboards.yml }
+            - { name: files, mountPath: /var/lib/grafana/dashboards/telemetry.json, subPath: telemetry.json }
+      volumes: [{ name: files, configMap: { name: platform-files } }]

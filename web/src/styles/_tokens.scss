@@ -1,0 +1,29 @@
+// Enamel of old machine housings: grey green, with one signal colour that is used for alarms only.
+$breakpoint: 860px;
+
+:root {
+  --ground: #e9eeeb;
+  --panel: #f8faf8;
+  --line: #cbd6d0;
+  --ink: #16302b;
+  --ink-2: #4b625b;
+  --alarm: #c93a10;
+  --alarm-ground: #fbe6de;
+  // One hue from light to dark: share of the limit
+  --shade-0: #cfe0d8;
+  --shade-1: #a3c4b6;
+  --shade-2: #6fa08e;
+  --shade-3: #3e7767;
+  --shade-4: #1b4d41;
+  --radius: 6px;
+}
+
+@mixin condensed {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@mixin phone {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}

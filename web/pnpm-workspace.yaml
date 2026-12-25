@@ -1,0 +1,1 @@
+onlyBuiltDependencies: [esbuild, lmdb, msgpackr-extract, "@parcel/watcher", nx, "@biomejs/biome"]

@@ -1,0 +1,140 @@
+{{- range $name, $port := dict "api" 8080 "simulator" 8000 }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "labels" $ | nindent 4 }}
+spec:
+  selector: { app: {{ $name }} }
+  ports: [{ port: {{ $port }} }]
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.web.serviceType }}
+  selector: { app: web }
+  ports:
+    - port: 80
+      targetPort: 8080
+      {{- if eq .Values.web.serviceType "NodePort" }}
+      nodePort: {{ .Values.web.nodePort }}
+      {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bridge
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  strategy: { type: Recreate } # one MQTT session, so never two at once
+  selector: { matchLabels: { app: bridge } }
+  template:
+    metadata: { labels: { app: bridge } }
+    spec:
+      containers:
+        - name: bridge
+          image: {{ .Values.image.registry }}/bridge:{{ .Values.image.tag }}
+          env:
+            {{- include "streamEnv" . | nindent 12 }}
+            {{- include "telemetryEnv" . | nindent 12 }}
+            - { name: TRACE_RATIO, value: "0.002" }
+            - { name: MQTT_HOST, value: mosquitto }
+            {{- include "secretEnv" (list "MQTT_BRIDGE_PASSWORD") | nindent 12 }}
+          {{- include "probes" . | nindent 10 }}
+          {{- include "restricted" . | nindent 10 }}
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: processor
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: processor } }
+  template:
+    metadata: { labels: { app: processor } }
+    spec:
+      shareProcessNamespace: true # lets the restart drill send SIGKILL to the process
+      containers:
+        - name: processor
+          image: {{ .Values.image.registry }}/processor:{{ .Values.image.tag }}
+          env:
+            {{- include "streamEnv" . | nindent 12 }}
+            {{- include "telemetryEnv" . | nindent 12 }}
+            {{- include "databaseEnv" . | nindent 12 }}
+          {{- include "probes" . | nindent 10 }}
+          {{- include "restricted" . | nindent 10 }}
+          resources: { requests: { cpu: 200m, memory: 192Mi }, limits: { memory: 768Mi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      initContainers:
+        - name: migrate
+          image: {{ .Values.image.registry }}/api:{{ .Values.image.tag }}
+          command: ["dotnet", "Api.dll", "migrate"]
+          env: {{- include "databaseEnv" . | nindent 12 }}
+          {{- include "restricted" . | nindent 10 }}
+      containers:
+        - name: api
+          image: {{ .Values.image.registry }}/api:{{ .Values.image.tag }}
+          env:
+            {{- include "streamEnv" . | nindent 12 }}
+            {{- include "telemetryEnv" . | nindent 12 }}
+            {{- include "databaseEnv" . | nindent 12 }}
+            - { name: MQTT_HOST, value: mosquitto }
+            {{- include "secretEnv" (list "MQTT_ADMIN_PASSWORD" "MQTT_BRIDGE_PASSWORD" "DEVICE_KEY" "OPERATOR_PASSWORD") | nindent 12 }}
+          {{- include "probes" . | nindent 10 }}
+          {{- include "restricted" . | nindent 10 }}
+          resources: { requests: { cpu: 100m, memory: 192Mi }, limits: { memory: 768Mi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers:
+        - name: web
+          image: {{ .Values.image.registry }}/web:{{ .Values.image.tag }}
+          {{- include "probes" . | nindent 10 }}
+          {{- include "restricted" . | nindent 10 }}
+          resources: { requests: { cpu: 20m, memory: 32Mi }, limits: { memory: 128Mi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulator
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  strategy: { type: Recreate } # two copies would share the device accounts
+  selector: { matchLabels: { app: simulator } }
+  template:
+    metadata: { labels: { app: simulator } }
+    spec:
+      containers:
+        - name: simulator
+          image: {{ .Values.image.registry }}/simulator:{{ .Values.image.tag }}
+          env:
+            - { name: API_URL, value: "http://api:8080" }
+            - { name: MQTT_HOST, value: mosquitto }
+            - { name: RATE, value: {{ .Values.simulator.rate | quote }} }
+            - { name: PER_SITE, value: {{ .Values.simulator.perSite | quote }} }
+            {{- include "secretEnv" (list "OPERATOR_PASSWORD") | nindent 12 }}
+          {{- include "restricted" . | nindent 10 }}
+          resources: { requests: { cpu: 200m, memory: 96Mi }, limits: { memory: 384Mi } }

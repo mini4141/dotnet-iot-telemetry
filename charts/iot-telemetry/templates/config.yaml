@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-files
+  labels: {{- include "labels" . | nindent 4 }}
+data:
+{{ (.Files.Glob "files/*").AsConfig | indent 2 }}
+{{- if eq .Values.secrets.mode "keyvault" }}
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: platform-keyvault
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  provider: azure
+  parameters:
+    usePodIdentity: "false"
+    useVMManagedIdentity: "true"
+    userAssignedIdentityID: {{ .Values.secrets.keyVault.identityClientId | quote }}
+    keyvaultName: {{ .Values.secrets.keyVault.name | quote }}
+    tenantId: {{ .Values.secrets.keyVault.tenantId | quote }}
+    objects: |
+      array:
+      {{- range splitList " " (include "secretKeys" .) }}
+        - |
+          objectName: {{ . | lower | replace "_" "-" }}
+          objectType: secret
+      {{- end }}
+  secretObjects:
+    - secretName: platform-secrets
+      type: Opaque
+      data:
+      {{- range splitList " " (include "secretKeys" .) }}
+        - { objectName: {{ . | lower | replace "_" "-" }}, key: {{ . }} }
+      {{- end }}
+---
+# Mounts the vault for as long as the release exists, which keeps the synchronised Secret alive.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keyvault-sync
+  labels: {{- include "labels" . | nindent 4 }}
+spec:
+  selector: { matchLabels: { app: keyvault-sync } }
+  template:
+    metadata: { labels: { app: keyvault-sync } }
+    spec:
+      containers:
+        - name: hold
+          image: registry.k8s.io/pause:3.10
+          resources: { requests: { cpu: 5m, memory: 8Mi } }
+          volumeMounts: [{ name: vault, mountPath: /vault, readOnly: true }]
+      volumes:
+        - name: vault
+          csi: { driver: secrets-store.csi.k8s.io, readOnly: true, volumeAttributes: { secretProviderClass: platform-keyvault } }
+{{- end }}

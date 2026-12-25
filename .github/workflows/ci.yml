@@ -1,0 +1,60 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Lint, unit, web, integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.26.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: scripts/test-all.sh static unit web integration
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: reports, path: ci-out }
+
+  stack:
+    name: kind stack, Playwright, k6, restart drill
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env: { RATE: "500" } # half the rate of the documented run: the runner is small
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.26.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: scripts/dev-up.sh
+      - run: scripts/test-all.sh e2e load drill
+      - if: failure()
+        run: |
+          export KUBECONFIG=$PWD/.local/kubeconfig-local
+          kubectl -n iot get pods -o wide > ci-out/pods.txt
+          for d in bridge processor api simulator mosquitto kafka; do kubectl -n iot logs deploy/$d --tail=300 > ci-out/$d.log; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: stack-reports, path: ci-out }
+
+  terraform:
+    name: Terraform format and validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.17.2 }
+      - run: terraform -chdir=infra fmt -check
+      - run: mkdir -p .local && cp .env.example .local/.env && terraform -chdir=infra init -backend=false && terraform -chdir=infra validate

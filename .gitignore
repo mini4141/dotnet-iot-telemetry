@@ -1,0 +1,16 @@
+.local/
+.env
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+.venv/
+__pycache__/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+test-results/
+playwright-report/
+ci-out/

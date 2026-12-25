@@ -1,0 +1,11 @@
+.git
+.local
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+proof
+docs
+infra
+tests/e2e

@@ -1,0 +1,31 @@
+image:
+  registry: iot-telemetry
+  tag: dev
+
+# Stand-ins that the cloud replaces with managed services
+local:
+  kafka: true
+  postgres: true
+
+kafka:
+  bootstrap: kafka:9092
+postgres:
+  host: postgres
+  sslMode: Prefer
+
+# "kubernetes": the Secret platform-secrets is created before the install
+# "keyvault": the Secrets Store CSI driver fills it from Azure Key Vault
+secrets:
+  mode: kubernetes
+  keyVault: { name: "", tenantId: "", identityClientId: "" }
+
+web:
+  serviceType: NodePort
+  nodePort: 30080
+grafana:
+  serviceType: NodePort
+  nodePort: 30300
+
+simulator:
+  rate: 100
+  perSite: 100
